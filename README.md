@@ -3,7 +3,7 @@
 Third-person cavern survival MVP built with **Godot 4.7** (Forward+).
 You are a newborn spider. Clear the dungeon of hostile blobs using bite attacks.
 
-**Current feature branch (`feature/cartoonish-sprites`):** 3D Quaternius spider with **Option D bold shonen toon** — hard cel bands, chunky screen-space ink outline, hot specular, dramatic magenta rim; evolves into high-contrast purple energy.
+**Current feature branch (`feature/shonen-toon-environment`):** dungeon floors/walls/ceilings/pillars use the same **bold shonen toon** treatment as the spider — cel bands, purple shadow hatch, ink outlines — over the rock textures.
 
 ## Controls
 

@@ -12,8 +12,9 @@
 
 ## Feature branch art
 
-- Anime / color-manga cel shaders (`shaders/anime_toon.gdshader`, `shaders/anime_outline.gdshader`) — original toon skin + ink outline applied over the Quaternius model
-- Procedural manga sprite helpers (`scripts/manga_art.gd`) — unused fallback from an earlier sprite experiment
+- Anime / color-manga cel shaders (`shaders/anime_toon.gdshader`, `shaders/anime_outline.gdshader`) — Option D shonen skin on the Quaternius spider
+- Environment shonen toon (`shaders/anime_env_toon.gdshader`) — cel bands + hatch + ink outline on dungeon rock surfaces
+- Procedural manga sprite helpers (`scripts/manga_art.gd`) — skin atlas generation / sprite experiment helpers
 
 ## Inspiration
 
