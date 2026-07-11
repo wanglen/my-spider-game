@@ -10,8 +10,15 @@ You are a newborn spider. Clear the chamber of hostile blobs using bite attacks.
 | Move | WASD |
 | Look | Mouse |
 | Bite | Left mouse button |
+| Web Spit | Right mouse button (after evolution at Lv 2) |
 | Pause | Esc |
 | Restart | R |
+
+## Progression
+
+- Kill enemies to gain **XP** and **level up** (more vitality + bite damage)
+- Reach **Level 2** to **evolve**: slightly larger body + **Web Spit**
+- Clear all enemies in the chamber to win
 
 ## Open the project
 
@@ -28,8 +35,7 @@ Exported build folder (after export):
 
 Optional installer script: `installer\spider_cavern.iss` (compile with [Inno Setup](https://jrsoftware.org/isinfo.php)).
 
-## MVP scope
+## Scope
 
-- Health and damage only
-- One cavern arena, three enemies, clear-chamber win
-- XP / skills / loot / evolution come later
+- Done: health/damage, XP/levels, first evolution + web spit
+- Later: more skills, loot, larger caverns

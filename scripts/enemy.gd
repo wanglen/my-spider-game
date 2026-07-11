@@ -6,6 +6,7 @@ extends CharacterBody3D
 @export var attack_damage: float = 12.0
 @export var attack_cooldown: float = 1.1
 @export var max_health: float = 60.0
+@export var xp_reward: float = 35.0
 
 @onready var health: Health = $Health
 @onready var mesh: MeshInstance3D = $MeshInstance3D
@@ -88,4 +89,6 @@ func _on_died() -> void:
 	_alive = false
 	remove_from_group("enemies")
 	set_physics_process(false)
+	if _player and is_instance_valid(_player) and _player.has_method("add_xp"):
+		_player.add_xp(xp_reward)
 	queue_free()

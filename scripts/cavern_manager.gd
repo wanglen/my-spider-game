@@ -7,7 +7,7 @@ var _won: bool = false
 
 
 func _ready() -> void:
-	subtitle_label.text = "Clear the chamber — WASD move, mouse look, LMB bite, Esc pause"
+	subtitle_label.text = "Kill foes for XP · evolve at Lv 2 · WASD · LMB bite · RMB web spit (after evolution)"
 	message_label.text = ""
 	# Give enemies a frame to spawn into the group.
 	await get_tree().process_frame

@@ -53,6 +53,24 @@ offset_bottom = 24.0
 theme_override_font_sizes/font_size = 14
 text = "Vitality"
 
+[node name="XPBar" type="ProgressBar" parent="HUD"]
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 280.0
+offset_bottom = 72.0
+max_value = 40.0
+value = 0.0
+show_percentage = false
+modulate = Color(0.55, 0.85, 1, 1)
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 74.0
+offset_right = 280.0
+offset_bottom = 94.0
+theme_override_font_sizes/font_size = 14
+text = "Lv 1"
+
 [node name="Crosshair" type="Label" parent="HUD"]
 anchors_preset = 8
 anchor_left = 0.5
