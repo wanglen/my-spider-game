@@ -6,9 +6,13 @@
 
 ## Textures & models (CC0)
 
-- Spider model — [Quaternius](https://quaternius.com/) via [Poly Pizza](https://poly.pizza/m/yRYJiAJyiM) (CC0 / Public Domain)
+- Spider model — [Quaternius](https://quaternius.com/) via [Poly Pizza](https://poly.pizza/m/yRYJiAJyiM) (CC0 / Public Domain) — kept for 3D branch / fallback
 - Rock Wall texture — [Poly Haven](https://polyhaven.com/a/rock_wall) (CC0)
 - Abandoned Greenhouse HDRI — [Poly Haven](https://polyhaven.com/a/abandoned_greenhouse) (CC0)
+
+## Feature branch art
+
+- Color-manga sprites (`scripts/manga_art.gd`) — original procedural cel-ink art generated at runtime (no external assets)
 
 ## Inspiration
 

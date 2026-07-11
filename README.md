@@ -1,7 +1,9 @@
 # Spider Cavern
 
-First-person cavern survival MVP built with **Godot 4.7** (Forward+).
-You are a newborn spider. Clear the chamber of hostile blobs using bite attacks.
+Third-person cavern survival MVP built with **Godot 4.7** (Forward+).
+You are a newborn spider. Clear the dungeon of hostile blobs using bite attacks.
+
+**Current feature branch (`feature/cartoonish-sprites`):** player and enemies use **color-manga** cel-ink sprites (bold outlines, flat fills, shiny eyes) instead of the 3D Quaternius mesh.
 
 ## Controls
 

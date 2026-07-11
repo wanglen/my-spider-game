@@ -10,8 +10,8 @@ extends CharacterBody3D
 @export var xp_reward: float = 35.0
 
 @onready var health: Health = $Health
-@onready var mesh: MeshInstance3D = $MeshInstance3D
 @onready var attack_timer: Timer = $AttackTimer
+@onready var manga_visual: Node3D = $MangaVisual
 
 var _player: Node3D
 var _alive: bool = true
@@ -25,9 +25,6 @@ func _ready() -> void:
 	attack_timer.wait_time = attack_cooldown
 	attack_timer.one_shot = true
 	_player = get_tree().get_first_node_in_group("player") as Node3D
-	var base_mat := mesh.get_active_material(0)
-	if base_mat:
-		mesh.material_override = base_mat.duplicate()
 
 
 func _physics_process(delta: float) -> void:
@@ -82,22 +79,8 @@ func receive_damage(amount: float) -> void:
 
 
 func _flash_hit() -> void:
-	var mat := mesh.material_override
-	if mat == null:
-		mat = mesh.get_active_material(0)
-	if mat is StandardMaterial3D:
-		var original: Color = mat.albedo_color
-		var original_emission: Color = mat.emission
-		mat.albedo_color = Color(1.0, 0.2, 0.2)
-		mat.emission = Color(1.0, 0.3, 0.2)
-		mat.emission_energy_multiplier = 4.0
-		var tween := create_tween()
-		tween.tween_callback(func() -> void:
-			if is_instance_valid(mat):
-				mat.albedo_color = original
-				mat.emission = original_emission
-				mat.emission_energy_multiplier = 1.4
-		).set_delay(0.18)
+	if manga_visual and manga_visual.has_method("flash_hit"):
+		manga_visual.flash_hit()
 
 
 func _on_died() -> void:
