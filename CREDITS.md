@@ -12,7 +12,8 @@
 
 ## Feature branch art
 
-- Color-manga sprites (`scripts/manga_art.gd`) — original procedural cel-ink art generated at runtime (no external assets)
+- Anime / color-manga cel shaders (`shaders/anime_toon.gdshader`, `shaders/anime_outline.gdshader`) — original toon skin + ink outline applied over the Quaternius model
+- Procedural manga sprite helpers (`scripts/manga_art.gd`) — unused fallback from an earlier sprite experiment
 
 ## Inspiration
 

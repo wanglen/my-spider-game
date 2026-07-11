@@ -48,6 +48,11 @@ func _build_dungeon() -> void:
 	_torch(Vector3(3.5, 1.7, -4.5))
 	_torch(Vector3(-3.5, 1.7, 0.5))
 	_torch(Vector3(3.5, 1.7, 0.5))
+	# Extra bright fill for start hall only (kept local so the rest of the dungeon stays torch-lit).
+	_bright_fill(Vector3(0, 2.5, -4.5), 9.0, 6.5)
+	_bright_fill(Vector3(0, 2.3, -1.5), 6.0, 5.5)
+	_bright_fill(Vector3(-2.8, 2.0, -3.0), 4.5, 5.0)
+	_bright_fill(Vector3(2.8, 2.0, -3.0), 4.5, 5.0)
 
 	# 2) Corridor to hub
 	_corridor_z(0.0, 2.5, 7.0, 3.2)
@@ -201,6 +206,17 @@ func _torch(pos: Vector3) -> void:
 	flame.mesh = sphere
 	flame.position = pos + Vector3(0, 0.12, 0)
 	add_child(flame)
+
+
+func _bright_fill(pos: Vector3, energy: float, range_m: float) -> void:
+	var light := OmniLight3D.new()
+	light.position = pos
+	light.light_color = Color(1.0, 0.98, 0.94)
+	light.light_energy = energy
+	light.omni_range = range_m
+	light.omni_attenuation = 0.3
+	light.shadow_enabled = false
+	add_child(light)
 
 
 func _box(pos: Vector3, size: Vector3, mat: Material) -> void:

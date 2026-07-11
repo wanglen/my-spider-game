@@ -1,11 +1,47 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://scripts/health.gd" id="2_health"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/manga_enemy_sprite.tscn" id="3_manga"]
+[ext_resource type="Shader" path="res://shaders/anime_toon.gdshader" id="3_toon"]
+[ext_resource type="Shader" path="res://shaders/anime_outline.gdshader" id="4_outline"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_enemy"]
 radius = 0.28
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+render_priority = 0
+shader = ExtResource("4_outline")
+shader_parameter/outline_width = 3.4
+shader_parameter/outline_color = Color(0.02, 0.01, 0.05, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blob"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_outline")
+shader = ExtResource("3_toon")
+shader_parameter/albedo_color = Color(0.85, 0.75, 0.95, 1)
+shader_parameter/use_albedo_texture = false
+shader_parameter/shadow_color = Color(0.07, 0.02, 0.12, 1)
+shader_parameter/mid_color = Color(0.18, 0.06, 0.28, 1)
+shader_parameter/lit_color = Color(0.5, 0.2, 0.6, 1)
+shader_parameter/highlight_color = Color(0.7, 0.4, 0.8, 1)
+shader_parameter/shade_threshold = 0.42
+shader_parameter/mid_threshold = 0.1
+shader_parameter/shade_softness = 0.04
+shader_parameter/rim_amount = 0.5
+shader_parameter/rim_threshold = 0.55
+shader_parameter/rim_color = Color(0.65, 0.22, 0.7, 1)
+shader_parameter/specular_intensity = 0.4
+shader_parameter/hatch_strength = 0.5
+shader_parameter/hatch_scale = 22.0
+shader_parameter/emission_strength = 0.08
+shader_parameter/emission_color = Color(0.6, 0.2, 0.7, 1)
+shader_parameter/light_gain = 0.5
+shader_parameter/ambient_floor = 0.08
+
+[sub_resource type="SphereMesh" id="SphereMesh_enemy"]
+material = SubResource("ShaderMaterial_blob")
+radius = 0.28
+height = 0.56
 
 [node name="BasicEnemy" type="CharacterBody3D"]
 collision_layer = 4
@@ -17,7 +53,9 @@ max_health = 40.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
 shape = SubResource("SphereShape3D_enemy")
 
-[node name="MangaVisual" parent="." instance=ExtResource("3_manga")]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("SphereMesh_enemy")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_health")

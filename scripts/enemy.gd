@@ -10,11 +10,12 @@ extends CharacterBody3D
 @export var xp_reward: float = 35.0
 
 @onready var health: Health = $Health
+@onready var mesh: MeshInstance3D = $MeshInstance3D
 @onready var attack_timer: Timer = $AttackTimer
-@onready var manga_visual: Node3D = $MangaVisual
 
 var _player: Node3D
 var _alive: bool = true
+var _base_albedo: Color = Color(0.62, 0.28, 0.9, 1)
 
 
 func _ready() -> void:
@@ -25,6 +26,12 @@ func _ready() -> void:
 	attack_timer.wait_time = attack_cooldown
 	attack_timer.one_shot = true
 	_player = get_tree().get_first_node_in_group("player") as Node3D
+	var mat := mesh.get_active_material(0)
+	if mat is ShaderMaterial:
+		mesh.material_override = (mat as ShaderMaterial).duplicate()
+		var tint: Variant = mesh.material_override.get_shader_parameter("albedo_color")
+		if tint is Color:
+			_base_albedo = tint
 
 
 func _physics_process(delta: float) -> void:
@@ -44,7 +51,6 @@ func _physics_process(delta: float) -> void:
 	var to_player_flat := Vector3(to_player_3d.x, 0.0, to_player_3d.z)
 	var distance_flat := to_player_flat.length()
 
-	# Chase on the ground plane only (enemies stay floor-bound).
 	if distance_3d <= aggro_range and distance_flat > 0.05:
 		var dir := to_player_flat.normalized()
 		if distance_flat > stop_distance:
@@ -60,7 +66,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Attacks require real 3D reach — ceiling players are out of melee.
 	if distance_3d <= attack_range and distance_3d >= 0.2 and attack_timer.is_stopped():
 		_attack_player()
 
@@ -79,8 +84,15 @@ func receive_damage(amount: float) -> void:
 
 
 func _flash_hit() -> void:
-	if manga_visual and manga_visual.has_method("flash_hit"):
-		manga_visual.flash_hit()
+	var mat := mesh.material_override
+	if mat is ShaderMaterial:
+		var sm := mat as ShaderMaterial
+		sm.set_shader_parameter("albedo_color", Color(1.0, 0.35, 0.4, 1.0))
+		var tween := create_tween()
+		tween.tween_callback(func() -> void:
+			if is_instance_valid(sm):
+				sm.set_shader_parameter("albedo_color", _base_albedo)
+		).set_delay(0.18)
 
 
 func _on_died() -> void:
