@@ -4,8 +4,9 @@
 
 - [Godot Engine](https://godotengine.org/) — MIT License
 
-## Textures & HDRI (CC0)
+## Textures & models (CC0)
 
+- Spider model — [Quaternius](https://quaternius.com/) via [Poly Pizza](https://poly.pizza/m/yRYJiAJyiM) (CC0 / Public Domain)
 - Rock Wall texture — [Poly Haven](https://polyhaven.com/a/rock_wall) (CC0)
 - Abandoned Greenhouse HDRI — [Poly Haven](https://polyhaven.com/a/abandoned_greenhouse) (CC0)
 

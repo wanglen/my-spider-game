@@ -7,8 +7,10 @@ You are a newborn spider. Clear the chamber of hostile blobs using bite attacks.
 
 | Action | Input |
 |--------|--------|
-| Move | WASD |
-| Look | Mouse |
+| Move | WASD (relative to camera) |
+| Orbit camera | Mouse |
+| Jump | Space |
+| Crawl | Walk onto walls/ceiling (auto-stick) |
 | Bite | Left mouse button |
 | Web Spit | Right mouse button (after evolution at Lv 2) |
 | Pause | Esc |
